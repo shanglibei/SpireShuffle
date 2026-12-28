@@ -1,0 +1,29 @@
+# Build products and local verification
+[Bb]in/
+[Oo]bj/
+/checks/
+/packages/
+*.dll
+*.pdb
+*.exe
+*.pck
+*.zip
+*.log
+*.tmp
+steam_appid.txt
+release_info.json
+
+# Local editors and tool caches
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db

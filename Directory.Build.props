@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>13.0</LangVersion>
+    <Version>1.0.0</Version>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <GameDir Condition="'$(GameDir)' == ''">$(STS2_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' and '$(OS)' == 'Windows_NT'">$(MSBuildProgramFiles32)\Steam\steamapps\common\Slay the Spire 2</GameDir>
+    <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">$(GameDir)/data_sts2_windows_x86_64</Sts2DataDir>
+    <TestProject Condition="'$(MSBuildProjectName)' == 'Verify'">true</TestProject>
+    <TestProject Condition="'$(TestProject)' == ''">false</TestProject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TestProject)' != 'true' and '$(MSBuildProjectName)' != 'VerifyApi'">
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/PatchPlan.cs" Link="Shared/PatchPlan.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'VerifyApi'">
+    <Reference Include="sts2" HintPath="$(Sts2DataDir)/sts2.dll" Private="$(TestProject)" />
+    <Reference Include="0Harmony" HintPath="$(Sts2DataDir)/0Harmony.dll" Private="$(TestProject)" />
+    <Reference Include="GodotSharp" HintPath="$(Sts2DataDir)/GodotSharp.dll" Private="$(TestProject)" />
+  </ItemGroup>
+  <Target Name="CheckGameFiles" BeforeTargets="ResolveAssemblyReferences" Condition="'$(MSBuildProjectName)' != 'VerifyApi'">
+    <Error Condition="!Exists('$(Sts2DataDir)/sts2.dll') or !Exists('$(Sts2DataDir)/0Harmony.dll') or !Exists('$(Sts2DataDir)/GodotSharp.dll')" Text="找不到游戏程序集。请传入 -p:GameDir=游戏根目录 或 -p:Sts2DataDir=包含 sts2.dll 的目录。" />
+  </Target>
+</Project>
