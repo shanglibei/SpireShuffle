@@ -1,0 +1,13 @@
+{
+  "name": "spire-shuffle-lighting",
+  "private": true,
+  "version": "1.4.0",
+  "scripts": {
+    "bake": "node light.cjs",
+    "test": "node check.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6"
+  }
+}

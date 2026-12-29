@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.4.3</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Frames/glow*.png;Frames/light*.png" LogicalName="SpireShuffle.Frames.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Sounds/*.wav" LogicalName="SpireShuffle.Sounds.%(Filename)%(Extension)" />
+    <None Update="SpireShuffle.json;SpireShuffle.cfg" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="Verify" />
+  </ItemGroup>
+</Project>
